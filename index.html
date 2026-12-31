@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#080d11">
+  <title>WARZONE X — Tactical Prototype</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas" aria-label="WARZONE X 3D game"></canvas>
+
+    <section id="main-menu" class="screen">
+      <div class="menu-backdrop"></div>
+      <div class="menu-panel">
+        <div class="eyebrow"><span class="live-dot"></span> TACTICAL COMBAT SIMULATION · PROTOTYPE 0.1</div>
+        <h1>WARZONE <em>X</em></h1>
+        <p class="tagline">ENTER THE BATTLE. OWN THE MISSION.</p>
+        <div class="menu-rule"></div>
+        <label for="map-select">DEPLOYMENT ZONE</label>
+        <select id="map-select">
+          <option value="city">NEON DISTRICT — Urban</option>
+          <option value="desert">RED DUNE — Desert</option>
+          <option value="snow">FROSTLINE — Arctic Base</option>
+        </select>
+        <div class="loadout-row">
+          <div><small>MISSION</small><strong>Clear the hostile zone</strong></div>
+          <div><small>THREAT LEVEL</small><strong class="threat">HIGH</strong></div>
+        </div>
+        <button id="deploy-btn" class="primary-btn">DEPLOY NOW <span>→</span></button>
+        <p class="menu-note">Single-player prototype · AI opponents · Built for mobile browsers</p>
+      </div>
+      <div class="menu-footer"><span>WX // FIELD OPERATIONS</span><span>SIMULATION BUILD 001</span></div>
+    </section>
+
+    <section id="pause-screen" class="screen hidden">
+      <div class="pause-card">
+        <div class="eyebrow">FIELD OPERATIONS</div>
+        <h2>MISSION PAUSED</h2>
+        <button id="resume-btn" class="primary-btn">RESUME MISSION</button>
+        <button id="restart-btn" class="secondary-btn">RESTART MISSION</button>
+        <button id="menu-btn" class="secondary-btn">MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="end-screen" class="screen hidden">
+      <div class="pause-card">
+        <div class="eyebrow">MISSION REPORT</div>
+        <h2 id="end-title">ZONE SECURED</h2>
+        <p id="end-copy">Hostile forces eliminated.</p>
+        <button id="again-btn" class="primary-btn">PLAY AGAIN</button>
+        <button id="end-menu-btn" class="secondary-btn">MAIN MENU</button>
+      </div>
+    </section>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="mission-chip"><span class="live-dot"></span><div><small>ACTIVE OPERATION</small><strong id="map-name">NEON DISTRICT</strong></div></div>
+        <div class="objective-chip"><small>OBJECTIVE</small><strong id="objective-text">ELIMINATE HOSTILES <b id="enemy-count">06</b></strong></div>
+        <button id="pause-btn" class="icon-btn" aria-label="Pause">Ⅱ</button>
+      </div>
+      <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+      <div class="hud-bottom">
+        <div class="status-panel"><div class="health-label"><span>VITALS</span><strong id="health-value">100</strong></div><div class="health-track"><div id="health-fill"></div></div><div class="status-small"><span>ARMOR <b id="armor-value">50</b></span><span id="status-message">CLEAR THE ZONE</span></div></div>
+        <div class="weapon-panel"><div class="weapon-name" id="weapon-name">ASSAULT RIFLE</div><div class="ammo-line"><strong id="ammo-value">30</strong><span>/</span><span id="reserve-value">120</span></div><div class="weapon-actions"><button id="weapon-prev" class="tiny-btn">‹</button><span id="weapon-index">01 / 03</span><button id="weapon-next" class="tiny-btn">›</button><button id="reload-btn" class="reload-btn">RELOAD</button></div></div>
+      </div>
+      <div class="damage-flash" id="damage-flash"></div>
+      <div class="hit-marker" id="hit-marker">×</div>
+      <div class="toast" id="toast"></div>
+      <div id="mobile-controls">
+        <div id="joystick-zone"><div id="joystick-base"><div id="joystick-stick"></div></div></div>
+        <div id="look-zone" aria-label="Drag to look"></div>
+        <div class="action-buttons">
+          <button id="camera-btn" class="action-btn camera-action">VIEW</button>
+          <button id="jump-btn" class="action-btn jump-action">JUMP</button>
+          <button id="fire-btn" class="action-btn fire-action">FIRE</button>
+        </div>
+      </div>
+      <div class="desktop-hints">WASD MOVE · MOUSE LOOK · CLICK FIRE · 1/2/3 WEAPONS · V CAMERA · R RELOAD · SPACE JUMP</div>
+    </div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
